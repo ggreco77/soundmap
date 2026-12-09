@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>GW Soundmap</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="css/style.css">
+
+	<!-- Aladin Lite JS code and CSS -->
+	<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js" charset="utf-8"></script>
+      <script type="text/javascript" src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js" charset="utf-8"></script>
+
+	<!-- MUSIC -->
+	<script src="https://tonejs.github.io/build/Tone.js"></script>
+
+	<!-- webpage initialization -->
+	<script src="scripts/proximity_sound.js" defer></script>
+	<script src="scripts/audio.js" defer></script>
+
+<!-- Aladin lite popup window-->
+<style type="text/css">
+	.aladin-popup {
+ 	 width: 200px;
+}
+</style>
+
+</head>
+
+<body id="body">
+
+	<!-- cookie banner -->
+		<div id="cookieNotice" class="cookie-banner" >
+				<div id="closeIcon" style="display: none;">
+				</div>
+						<h4>Cookie Consent</h4>
+				<div >
+						<div >
+								<p>
+									This website uses only strictly necessary cookies for allowing core website
+					functionality. <br></br>
+					<span style={{ fontSize: "12px" }}>
+						<a href="https://home.infn.it/en/privacy">View our Privacy Policy</a>
+								</p>
+								<div >
+										<button class="button-alert" onclick="acceptCookieConsent();">Accept</button>
+								</div>
+						</div>
+				</div>
+		</div>
+
+	<script src="scripts/cookie_consent.js"> </script>
+
+<!-- Navbar (sit on top) -->
+<div class="w3-top" style="z-index:10">
+	<ul class="w3-navbar w3-white w3-wide w3-padding-8 w3-card-2">
+		<li>
+			<a class="w3-left"> <b>Educational Soundmap: exploring gravitational-wave transient events </b></a>
+		</li>
+	</ul>
+</div>
+
+<!-- Page content -->
+<div class="w3-content w3-theme-l5 w3-border-grey w3-bottombar" style="max-width:1564px" id="home">
+	<div class="w3-container w3-padding" style="margin-top:60px">
+
+		<!-- Info -->
+		<div class="w3-container w3-padding-0">
+			<p class="w3-padding-right">The educational soundmap shows some sky localizations  among the most significant
+				gravitational-wave events discovered
+				by the LIGO, Virgo and KAGRA collaborations. The interactive sky map is sonorized. A specific chord is played when the cursor enters
+				or leaves the coverage of the gravitational-wave sky localization.
+				The binary merger of compact objects that LIGO and Virgo have detected so far are in the audio band.
+				They can be converted to sound files, so that you can hear them. Once the map has been <em> pinched </em> by the cursor,
+				the associated sound file is executed. These audio files were produced by the
+				<a href="https://www.gw-openscience.org/" target="_blank">Gravitational Wave Open Science Center</a>
+        and they are intended for educational purposes. For additional information you can visit
+        <a href="https://www.gw-openscience.org/audiogwtc1/" target="_blank">the page Audio Files</a>.
+				The  gravitational-wave sky localizations shown here are the areas of the 90% credible regions
+				and they are built using the skymaps from the
+        <a href="https://www.gw-openscience.org/eventapi/html/GWTC/" target="_blank"> Gravitational-wave Transient Catalog</a> (GWTC).
+ Outside the selected sky localizations, a beep guides you towards the nearest one: it gets faster and higher
+				as you get closer, and comes from the left or the right according to where the region lies
+				(on touch screens, drag the map: the crosshair at its centre is the cursor; tap a region to hear it).
+ <b>Note</b>. To enjoy the tour the use of headphones is recommended to hear the frequency content and the direction.
+		</div>
+
+		<!-- Top row. -->
+		<div class="w3-container w3-light-grey w3-border-grey w3-padding-0">
+
+			<!-- Interactive Skymap -->
+			<div class="w3-container w3-padding-0 w3-border-grey w3-half">
+
+				<!-- Aladin Lite container at requested dimensions -->
+				<div id="aladin-lite-div" style="width:100%;height:625px;z-index:1"></div>
+
+				<!-- Surveys -->
+				<div class="w3-container w3-padding" style="z-index:0">
+					<p><b><i class="fa fa-file-image-o"></i> Sky surveys</b></p>
+					<input id="fermi" type="radio" name="survey" value="CDS/P/Fermi/color" ><label for="fermi">Fermi<label>
+					<input id="galex" type="radio" name="survey" value="CDS/P/GALEXGR6/AIS/color" ><label for="galex">GALEX GR6 AIS<label>
+					<input id="dss" type="radio" name="survey" value="CDS/P/DSS2/color" checked><label for="dss">DSS<label>
+          <input id="mellinger" type="radio" name="survey" value="CDS/P/Mellinger/color" ><label for="mellinger">Mellinger<label>
+					<input id="finkbeiner" type="radio" name="survey" value="CDS/P/Finkbeiner" ><label for="finkbeiner">Finkbeiner<label>
+					<input id="2MASS" type="radio" name="survey" value="CDS/P/2MASS/color"><label for="2MASS">2MASS<label>
+					<input id="iris" type="radio" name="survey" value="CDS/P/IRIS/color" ><label for="iris">IRIS<label>
+					<input id="akari" type="radio" name="survey" value="CDS/P/AKARI/FIS/Color"><label for="akari">AKARI<label>
+
+					<p><b><i class="fa fa-file-image-o"></i> Artistic constellations</b></p>
+					<input id="paint-kagaya" type="radio" name="survey" value="JAXA/P/CONSTELLATIONS/Image/Painting/KAGAYA"><label for="paint-kagaya">Painting-Kagaya<label>
+					<input id="paint-color" type="radio" name="survey" value="JAXA/P/CONSTELLATIONS/Image/Painting/Color"><label for="paint-color">Painting-Color<label>
+					<input id="paint-mono" type="radio" name="survey" value="JAXA/P/CONSTELLATIONS/Image/Painting/Monochrome"><label for="paint-mono">Painting-Monochrome<label>
+					<input id="drawing" type="radio" name="survey" value="JAXA/P/CONSTELLATIONS/Image/Drawing/Monochrome"><label for="drawing">Drawing<label>
+          <input id="coronelli" type="radio" name="survey" value="CDS/P/Coronelli"><label for="coronelli">Coronelli<label>
+				</div>
+			</div>
+
+			<!-- The Using the skymap container on large screens. -->
+			<div class="w3-container w3-padding w3-responsive w3-half">
+				<h4><i class="fa fa-map"></i> Sound Maps</h4>
+
+	<label>		Sound activation: </label>
+    <label class="switch">
+    <input type="checkbox" id="myCheck" onclick="myCheck()" checked>
+    <span class="slider round"></span>
+  </label>
+	      <p id="text" style="display:none">The audio files have been reactivated</p>
+	<br>
+	<label>		Proximity sound: </label>
+    <label class="switch">
+    <input type="checkbox" id="proximityCheck" checked>
+    <span class="slider round"></span>
+  </label>
+	      <p id="proximity_text" class="w3-small" style="min-height:1.5em"></p>
+				<!-- Options div & table. -->
+				<div class="w3-container w3-padding-0 w3-margin-0" style="scrollbar-y:overflow">
+					<table class="w3-table-all">
+						<thead>
+							<tr class="w3-dark-grey">
+								<th class="w3-border-right">Detection</th>
+								<th class="w3-center w3-border-right">Sky localisation</th>
+							</tr>
+						</thead>
+						<tbody id="event_table_body">
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<hr class="w3-clear">
+
+		<div class="w3-container w3-padding w3-light-grey w3-round w3-margin-bottom">
+			<h5><i class="fa fa-info-circle"></i> Further info and Feedback</h5>
+<p class="w3-padding-right w3-tiny">
+	 The technical description of the tool will be discussed in a dedicated paper (Greco, Rei, Bawaj et al., in preparation).
+	 Please, send us your feedback to improve the application to:
+	 <a href="mailto:outreachteam@ego-gw.it">Virgo-EGO Outreach team</a>
+		</div>
+	</div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-center w3-highway-green w3-padding-32 w3-xlarge">
+Edu Sources: GW Soundmap
+<h6> Version: 1.0.0</h6>
+<h6> Released: Apr 13, 2023</h6>
+</footer>
+
+</body>
+</html>
